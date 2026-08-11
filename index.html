@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Algorithm Visualizer & DAA Analysis Dashboard</title>
+  <meta name="description" content="An interactive, responsive single page application designed for a DAA mini project. Visualize sorting processes, compare parameters, and study algorithmic theory.">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- Ambient background meshes -->
+  <div class="bg-mesh"></div>
+
+  <!-- Header Sticky Navigation -->
+  <header>
+    <nav class="navbar glass">
+      <a href="#home" class="logo" id="logo-nav">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>SortLab</span>
+      </a>
+      
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item active" data-view="home"><a href="#home"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li class="nav-item" data-view="visualizer"><a href="#visualizer"><i class="fa-solid fa-play"></i> Visualizer</a></li>
+        <li class="nav-item" data-view="compare"><a href="#compare"><i class="fa-solid fa-chart-line"></i> Compare</a></li>
+      </ul>
+      
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <button id="theme-toggle" class="theme-toggle-btn" data-tooltip="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SPA Core View Sections -->
+  <main>
+    
+    <!-- 1. HOME VIEW -->
+    <section id="home" class="view-section active">
+      <div class="hero glass">
+        <h1 id="main-title">Visualization & Comparative Analysis of Sorting Algorithms</h1>
+        <p>
+          Analyze Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, and Quick Sort. Observe real-time statistics, review step-by-step comparisons, and study DAA theory in an educational, viva-ready platform.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="btn-start-visualizing">
+            Start Visualizing <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <button class="btn btn-secondary" id="btn-go-compare">
+            Compare Performance <i class="fa-solid fa-chart-line"></i>
+          </button>
+        </div>
+        
+        <!-- Animated visualizer hero elements -->
+        <div class="hero-illustration">
+          <div class="hero-bar" style="height: 40%; animation-delay: 0.1s;"></div>
+          <div class="hero-bar" style="height: 75%; animation-delay: 0.4s;"></div>
+          <div class="hero-bar" style="height: 25%; animation-delay: 0.2s;"></div>
+          <div class="hero-bar" style="height: 90%; animation-delay: 0.7s;"></div>
+          <div class="hero-bar" style="height: 55%; animation-delay: 0.3s;"></div>
+          <div class="hero-bar" style="height: 80%; animation-delay: 0.9s;"></div>
+          <div class="hero-bar" style="height: 35%; animation-delay: 0.5s;"></div>
+          <div class="hero-bar" style="height: 65%; animation-delay: 0.8s;"></div>
+          <div class="hero-bar" style="height: 15%; animation-delay: 0.6s;"></div>
+          <div class="hero-bar" style="height: 95%; animation-delay: 1s;"></div>
+        </div>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="features">
+        <div class="feature-card glass">
+          <i class="fa-solid fa-sliders"></i>
+          <h3>Real-Time Control</h3>
+          <p>Modify sorting speeds and array sizes dynamically. Input custom sequences or generate randomized datasets instantly.</p>
+        </div>
+        <div class="feature-card glass">
+          <i class="fa-solid fa-chart-column"></i>
+          <h3>Comparative Analytics</h3>
+          <p>Graph execution curves and comparison/swap tallies on an interactive dashboard using dynamic Chart.js configurations.</p>
+        </div>
+        <div class="feature-card glass">
+          <i class="fa-solid fa-file-pdf"></i>
+          <h3>Performance Reports</h3>
+          <p>Export your simulation run statistics as a beautifully structured PDF document or save the comparison dataset as JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISUALIZER VIEW -->
+    <section id="visualizer" class="view-section">
+      <div class="visualizer-container">
+        
+        <!-- Controls Panel (Left Sidebar) -->
+        <aside class="controls-panel glass">
+          <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Controls</h2>
+          
+          <div class="control-group">
+            <span class="control-label">Algorithm</span>
+            <select id="algorithm-select">
+              <option value="bubble" selected>Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Array Size <input type="number" id="array-size-input" min="5" max="150" value="50" style="width: 55px; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--primary); font-weight: 700; text-align: center; font-family: var(--font-sans); outline: none;"></span>
+            <input type="range" id="array-size" min="10" max="100" value="50">
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Animation Speed <span class="slider-val" id="speed-val">50ms</span></span>
+            <input type="range" id="animation-speed" min="1" max="1000" value="50">
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Array Datasets</span>
+            <div class="actions-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-generate" data-tooltip="Create random elements">Generate Random</button>
+              <button class="btn btn-secondary btn-sm" id="btn-custom" data-tooltip="Input comma separated numbers">Custom Array</button>
+            </div>
+          </div>
+          
+          <div class="control-group" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+            <span class="control-label">Sorting Actions</span>
+            <div class="actions-grid">
+              <button class="btn btn-primary btn-ctrl btn-start" id="btn-start">
+                <i class="fa-solid fa-play"></i> Start Sorting
+              </button>
+              <button class="btn btn-secondary btn-ctrl" id="btn-pause" disabled data-tooltip="Pause visualization">
+                <i class="fa-solid fa-pause"></i> Pause
+              </button>
+              <button class="btn btn-secondary btn-ctrl" id="btn-resume" disabled data-tooltip="Resume visualization">
+                <i class="fa-solid fa-play-reverse"></i> Resume
+              </button>
+              <button class="btn btn-secondary btn-ctrl btn-start" id="btn-reset" style="grid-column: span 2; background: var(--bg-input);">
+                <i class="fa-solid fa-arrow-rotate-left"></i> Reset Board
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Visualization Display (Right Side) -->
+        <div class="visualizer-viewport">
+          
+          <!-- Array Viewport Glass Card -->
+          <div class="glass bars-container-wrapper" id="viewport-card">
+            <div class="bars-container show-labels" id="bars-container">
+              <!-- Visualizer bars will be dynamically rendered here -->
+            </div>
+          </div>
+          
+          <!-- Real-Time Educational Logger -->
+          <div class="glass logger-panel">
+            <div class="log-message" id="log-message">Ready to sort. Choose an algorithm and press Start.</div>
+            <div class="progress-bar-container" data-tooltip="Sorting progress indicator">
+              <div class="progress-fill" id="progress-fill"></div>
+              <span class="progress-text" id="progress-text">0%</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Statistics Grid -->
+          <div class="stats-panel">
+            <div class="glass stat-card">
+              <span class="stat-label">Comparisons</span>
+              <span class="stat-value highlight" id="stat-comparisons">0</span>
+            </div>
+            <div class="glass stat-card">
+              <span class="stat-label">Swaps / Shifts</span>
+              <span class="stat-value highlight" id="stat-swaps">0</span>
+            </div>
+            <div class="glass stat-card">
+              <span class="stat-label">Active Algorithm</span>
+              <span class="stat-value" id="stat-algorithm" style="font-size: 1.1rem; font-weight: 700;">Bubble Sort</span>
+            </div>
+            <div class="glass stat-card">
+              <span class="stat-label">Time Elapsed</span>
+              <span class="stat-value" id="stat-time">0.00s</span>
+            </div>
+            <div class="glass stat-card">
+              <span class="stat-label">Array Size</span>
+              <span class="stat-value" id="stat-size">50</span>
+            </div>
+            <div class="glass stat-card">
+              <span class="stat-label">Sorting Status</span>
+              <span class="stat-value" id="stat-status" style="font-size: 1rem; font-weight: 700; color: var(--warning);">Idle</span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPARE VIEW -->
+    <section id="compare" class="view-section">
+      <div class="compare-container" id="printable-report-area">
+        
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <h2 class="text-gradient" style="font-size: 2rem; font-weight: 800;"><i class="fa-solid fa-chart-line"></i> Performance Comparison Dashboard</h2>
+          <p style="color: var(--text-muted);">Compare run-time stats of sorting passes conducted in this session side-by-side with DAA parameters.</p>
+        </div>
+
+        <!-- Comparative Metrics Table -->
+        <div class="glass table-card">
+          <table class="compare-table" id="comparison-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Time Complexity</th>
+                <th>Space Complexity</th>
+                <th>Stability</th>
+                <th>In-Place</th>
+                <th>Actual Comparisons</th>
+                <th>Actual Swaps</th>
+                <th>Recorded Time</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-table-body">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Graph Charts Deck -->
+        <div class="compare-grid">
+          <div class="glass chart-card">
+            <h3><i class="fa-solid fa-chart-bar text-gradient"></i> Execution Time Comparison (ms)</h3>
+            <div class="chart-wrapper">
+              <canvas id="chart-time"></canvas>
+            </div>
+          </div>
+          <div class="glass chart-card">
+            <h3><i class="fa-solid fa-chart-column text-gradient"></i> Operation Comparison (Comparisons vs Swaps)</h3>
+            <div class="chart-wrapper">
+              <canvas id="chart-operations"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Utility Deck -->
+        <div class="glass compare-actions">
+          <span style="color: var(--text-muted); font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-circle-info text-gradient"></i>
+            Tip: Run algorithms in the Visualizer first to collect actual execution stats!
+          </span>
+          <div style="display: flex; gap: 1rem;">
+            <button class="btn btn-secondary" id="btn-save-comparison">
+              <i class="fa-solid fa-bookmark"></i> Save Result
+            </button>
+            <button class="btn btn-primary" id="btn-download-report">
+              <i class="fa-solid fa-file-pdf"></i> Download Report (PDF)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- Modals & Dialog overlays -->
+  <!-- 1. Custom Array Dialog Modal -->
+  <div class="modal-overlay" id="custom-array-modal">
+    <div class="glass modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-list text-gradient"></i> Enter Custom Array</h3>
+        <button class="modal-close" id="btn-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">
+          Input your custom array as a comma-separated list of positive integers (Values: 5 to 100, Array Size: 10 to 60 elements).
+        </p>
+        <div class="control-group">
+          <input type="text" id="custom-array-input" placeholder="e.g. 45, 12, 89, 34, 56, 78, 9, 65, 23, 74" autocomplete="off">
+          <span style="font-size: 0.8rem; color: var(--danger); display: none;" id="custom-array-error">Invalid input format. Use comma separated numbers only.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="btn-modal-cancel">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="btn-modal-submit">Create Array</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Floating action buttons -->
+  <div class="floating-actions">
+    <button class="btn-fab" id="fab-save-run" data-tooltip="Save Current Run Results">
+      <i class="fa-solid fa-bookmark"></i>
+    </button>
+    <button class="btn-fab" id="fab-top" data-tooltip="Scroll to Top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fa-solid fa-chart-simple text-gradient"></i> SortLab Visualizer
+      </div>
+      <div>&copy; 2026 DAA Mini Project. Presentation Ready.</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
